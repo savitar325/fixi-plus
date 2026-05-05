@@ -1,0 +1,22 @@
+@startuml
+
+' Basic class diagram example
+class User {
+  -id: Long
+  -name: String
+  -email: String
+  +login()
+  +logout()
+}
+
+class Order {
+  -id: Long
+  -userId: Long
+  -total: Double
+  +calculateTotal()
+  +placeOrder()
+}
+
+User "1" -- "0..*" Order : places >
+
+@enduml 

@@ -1,0 +1,99 @@
+@startuml Authentication Flow
+
+participant "Client" as client
+participant "API Server" as server
+participant "Database" as db
+
+== Register API ==
+client -> server: POST /api/auth/register
+note right: {email, password, name}
+server -> db: Validate email uniqueness
+db --> server: Email status
+server -> db: Create user record
+db --> server: User created
+server --> client: 201 Created + {token, user}
+
+== Login API ==
+client -> server: POST /api/auth/login
+note right: {email, password}
+server -> db: Verify credentials
+db --> server: User data
+server -> server: Generate JWT token
+server --> client: 200 OK + {token, user}
+
+== Create Order API ==
+client -> server: POST /api/orders
+note right: {token, orderDetails}
+server -> server: Validate token
+server -> db: Get user data
+db --> server: User verified
+server -> db: Save order
+db --> server: Order created
+server --> client: 201 Created + {order}
+
+== Logout API ==
+client -> server: POST /api/auth/logout
+note right: {token}
+server -> server: Invalidate token
+server --> client: 200 OK
+
+== Get Profile API ==
+client -> server: GET /api/auth/me
+note right: {token}
+server -> db: Get user data
+db --> server: User profile
+server --> client: 200 OK + {user}
+
+@enduml
+
+@startuml Vehicle Documents Flow
+
+participant "Client" as client
+participant "API Server" as server
+participant "Database" as db
+
+== Upload Vehicle Document ==
+client -> server: POST /api/vehicles/documents
+note right: {token, vehicleId, documentType, file}
+server -> server: Validate token
+server -> db: Verify vehicle ownership
+db --> server: Ownership verified
+server -> server: Process document
+server -> db: Save document metadata
+db --> server: Document saved
+server --> client: 201 Created + {documentId, status}
+
+== Get Vehicle Documents ==
+client -> server: GET /api/vehicles/{id}/documents
+note right: {token, vehicleId}
+server -> server: Validate token
+server -> db: Get vehicle documents
+db --> server: Documents list
+server --> client: 200 OK + {documents[]}
+
+== Update Document Status ==
+client -> server: PUT /api/vehicles/documents/{id}
+note right: {token, documentId, status}
+server -> server: Validate token
+server -> db: Update document status
+db --> server: Status updated
+server --> client: 200 OK + {document}
+
+== Delete Document ==
+client -> server: DELETE /api/vehicles/documents/{id}
+note right: {token, documentId}
+server -> server: Validate token
+server -> db: Delete document
+db --> server: Document deleted
+server --> client: 200 OK
+
+== Verify Document ==
+client -> server: POST /api/vehicles/documents/{id}/verify
+note right: {token, documentId}
+server -> server: Validate token
+server -> server: Verify document authenticity
+server -> db: Update verification status
+db --> server: Status updated
+server --> client: 200 OK + {verificationResult}
+
+@enduml 

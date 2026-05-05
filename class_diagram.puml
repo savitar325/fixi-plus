@@ -1,0 +1,97 @@
+@startuml
+
+' Style
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor White
+    ArrowColor Black
+    BorderColor Black
+}
+
+' Classes
+class User {
+    +id: String
+    +name: String
+    +email: String
+    +phone: String
+    +address: String
+    +role: String
+    +profileImage: String
+    +fcmToken: String
+    +createdAt: String
+    +updatedAt: String
+}
+
+class Repair {
+    +id: String
+    +title: String
+    +description: String
+    +status: String
+    +location: String
+    +images: List<String>
+    +userId: String
+    +technicianId: String?
+    +createdAt: String
+    +updatedAt: String
+}
+
+class Technician {
+    +id: String
+    +userId: String
+    +specialization: String
+    +rating: double
+    +isAvailable: bool
+    +currentLocation: String
+    +createdAt: String
+    +updatedAt: String
+}
+
+class RepairService {
+    +createRepair(repair: Repair): Future<Repair>
+    +updateRepair(repair: Repair): Future<Repair>
+    +getRepairs(): Future<List<Repair>>
+    +getRepairById(id: String): Future<Repair>
+    +assignTechnician(repairId: String, technicianId: String): Future<void>
+    +updateStatus(repairId: String, status: String): Future<void>
+}
+
+class TechnicianService {
+    +getTechnicians(): Future<List<Technician>>
+    +getTechnicianById(id: String): Future<Technician>
+    +updateAvailability(technicianId: String, isAvailable: bool): Future<void>
+    +updateLocation(technicianId: String, location: String): Future<void>
+    +updateRating(technicianId: String, rating: double): Future<void>
+}
+
+class LocationService {
+    +getCurrentLocation(): Future<String>
+    +calculateDistance(location1: String, location2: String): double
+    +getNearbyTechnicians(location: String, radius: double): Future<List<Technician>>
+}
+
+class NotificationService {
+    +sendNotification(userId: String, title: String, body: String): Future<void>
+    +sendRepairUpdate(repairId: String, message: String): Future<void>
+    +sendTechnicianAssigned(repairId: String, technicianId: String): Future<void>
+}
+
+class ImageService {
+    +uploadImage(file: File): Future<String>
+    +deleteImage(url: String): Future<void>
+    +getImageUrl(path: String): String
+}
+
+' Relationships
+RepairService --> Repair : manages
+RepairService --> Technician : assigns
+TechnicianService --> Technician : manages
+LocationService --> Technician : locates
+NotificationService --> User : notifies
+NotificationService --> Repair : updates
+ImageService --> Repair : stores
+User --> Repair : creates
+Technician --> User : extends
+Repair --> User : belongs to
+Repair --> Technician : assigned to
+
+@enduml 

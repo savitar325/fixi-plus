@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "363814954823",
+    "project_id": "fixi-30444",
+    "storage_bucket": "fixi-30444.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:363814954823:android:0105d089c474b806ed4e62",
+        "android_client_info": {
+          "package_name": "com.example.fixi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "363814954823-8oua0dq0rqd83nnss1maq4fe9so3dmor.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fixi",
+            "certificate_hash": "528bd1ed0c912fd4065729143b8346f88c2286d9"
+          }
+        },
+        {
+          "client_id": "363814954823-f7g8hod7upk6ppqt3o0f4hne5r3295ot.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcO80YtPHjX7ckJFE9z6PUJU44wc5xBLc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "363814954823-f7g8hod7upk6ppqt3o0f4hne5r3295ot.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
